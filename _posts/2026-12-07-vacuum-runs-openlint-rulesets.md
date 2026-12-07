@@ -2,6 +2,8 @@
 layout: post
 title: "vacuum now runs OpenLint rulesets"
 author: Kin Lane
+image: /assets/blog/2026-12-07-vacuum-openlint.jpg
+image_alt: "A stack of rule bars between two different engines, a node network and a compact canister, with one mint-green squiggle running through both and resolving into a check mark"
 summary: "vacuum, the Go API linter, has an --openlint mode that runs OpenLint rulesets and ships the openlint:openapi rules built in. It passes all 254 conformance tests for the OpenLint v1 draft. That makes it the second linter to implement the specification."
 crumbs:
   - name: blog
