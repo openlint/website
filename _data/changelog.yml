@@ -1,4 +1,42 @@
 # One entry per office hours: what changed since the previous one. Newest first.
+- title: "Office Hours #9"
+  date: 2026-12-10
+  agenda: https://github.com/openlint/community/issues/55
+  done:
+    - text: "OpenLint launched at apidays Paris: press conference at the FOST booth, 3 December"
+      url: https://openlint.org/blog/2026/12/09/openlint-launched-at-apidays-paris/
+    - text: "vacuum runs OpenLint rulesets (--openlint)"
+      url: https://openlint.org/blog/2026/12/07/vacuum-runs-openlint-rulesets/
+    - text: "MCP server 0.4.0: matches the CLI's openlint:* rulesets and defaults"
+      url: https://github.com/openlint/mcp/pull/18
+    - text: "MCP server 0.3.2: --ruleset files that extend spectral: and openlint: aliases load"
+      url: https://github.com/openlint/mcp/pull/15
+    - text: "MCP server: size limit for lint_document"
+      url: https://github.com/openlint/mcp/pull/14
+    - text: "performance.openlint.org: every release since 1.0 benchmarked"
+      url: https://performance.openlint.org/
+    - text: "Spec: conformance runner timeout lowered to 10 seconds"
+      url: https://github.com/openlint/spec/pull/25
+    - text: "Slack linked from the spec, website and community"
+      url: https://github.com/openlint/spec/pull/29
+  in_progress:
+    - text: "spec#32: conformance class per test and a schema for test.json"
+      url: https://github.com/openlint/spec/pull/32
+    - text: "spec#27: how alphabetical compares elements"
+      url: https://github.com/openlint/spec/pull/27
+    - text: "spec#26: proposed requirement against cycles through extends"
+      url: https://github.com/openlint/spec/pull/26
+    - text: "conformance#2: vacuum in OpenLint mode, partial range matching"
+      url: https://github.com/openlint/conformance/pull/2
+    - text: "openlint#52: Node 24 note for installing the CLI"
+      url: https://github.com/openlint/openlint/pull/52
+    - text: "openlint#51: README aligned with the OpenLint project"
+      url: https://github.com/openlint/openlint/pull/51
+  discussions:
+    - text: "#53 Spec-first: how a change moves from the spec to the toolbox"
+      url: https://github.com/orgs/openlint/discussions/53
+    - text: "#54 Proposal: GitHub teams and access"
+      url: https://github.com/orgs/openlint/discussions/54
 - title: "Office Hours #8"
   date: 2026-11-19
   agenda: https://github.com/openlint/community/issues/46

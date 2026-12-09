@@ -1,7 +1,7 @@
 # The OpenLint roadmap, derived from each week's office hours agenda.
 # status: done | in-progress | discussion | unclaimed
-as_of: 2026-11-12
-source: https://github.com/openlint/community/issues/40
+as_of: 2026-12-10
+source: https://github.com/openlint/community/issues/55
 areas:
   - name: Specification
     summary: The ruleset format, its normative text, and conformance.
@@ -12,6 +12,8 @@ areas:
           - { label: "spec.openlint.org", url: "https://spec.openlint.org/v1/draft/" }
           - { label: "open questions: spec#7–#15", url: "https://github.com/openlint/spec/issues" }
           - { label: "discussion #13", url: "https://github.com/orgs/openlint/discussions/13" }
+          - { label: "spec-first pipeline: discussion #53", url: "https://github.com/orgs/openlint/discussions/53" }
+          - { label: "open PRs: spec#26, #27, #32", url: "https://github.com/openlint/spec/pulls" }
       - name: Backwards Compatibility
         status: discussion
         links: [{ label: "discussion #12", url: "https://github.com/orgs/openlint/discussions/12" }]
@@ -33,9 +35,11 @@ areas:
           - { label: "rules.openlint.org", url: "https://rules.openlint.org/" }
           - { label: "discussion #25", url: "https://github.com/orgs/openlint/discussions/25" }
       - name: Tool Conformance Suite (spec side)
-        status: discussion
+        status: in-progress
         links:
           - { label: "spec#7", url: "https://github.com/openlint/spec/issues/7" }
+          - { label: "spec#32 test class and test.json schema", url: "https://github.com/openlint/spec/pull/32" }
+          - { label: "discussion #53", url: "https://github.com/orgs/openlint/discussions/53" }
           - { label: "funding: discussion #22", url: "https://github.com/orgs/openlint/discussions/22" }
       - name: Spectral and vacuum Compatibility
         status: discussion
@@ -114,6 +118,8 @@ areas:
           - { label: "findings: conformance#1", url: "https://github.com/openlint/conformance/issues/1" }
           - { label: "one shared runner: spec#23", url: "https://github.com/openlint/spec/issues/23" }
           - { label: "testing unimplemented behaviour: discussion #45", url: "https://github.com/orgs/openlint/discussions/45" }
+          - { label: "vacuum in OpenLint mode: conformance#2", url: "https://github.com/openlint/conformance/pull/2" }
+          - { label: "runner moves here: discussion #53", url: "https://github.com/orgs/openlint/discussions/53" }
       - name: Ruleset Documentation Generation
         status: in-progress
         links: [{ label: "openlint/ruleset-documentation", url: "https://github.com/openlint/ruleset-documentation" }]
@@ -121,7 +127,7 @@ areas:
         status: in-progress
         links:
           - { label: "openlint/mcp", url: "https://github.com/openlint/mcp" }
-          - { label: "@openlint/openlint-mcp on npm", url: "https://www.npmjs.com/package/@openlint/openlint-mcp" }
+          - { label: "@openlint/openlint-mcp on npm (0.4.0)", url: "https://www.npmjs.com/package/@openlint/openlint-mcp" }
           - { label: "openlint#13", url: "https://github.com/openlint/openlint/issues/13" }
           - { label: "discussion #32", url: "https://github.com/orgs/openlint/discussions/32" }
       - { name: Reporting, status: unclaimed }
@@ -133,7 +139,11 @@ areas:
       - name: nestedResultCache for the schema function
         status: done
         links: [{ label: "openlint#39", url: "https://github.com/openlint/openlint/pull/39" }]
-      - { name: Benchmarks on large documents, status: unclaimed }
+      - name: Benchmarks on large documents
+        status: in-progress
+        links:
+          - { label: "performance.openlint.org", url: "https://performance.openlint.org/" }
+          - { label: "discussion #49", url: "https://github.com/orgs/openlint/discussions/49" }
   - name: Administration
     summary: Governance, maintainers, home, funding and the website.
     items:
@@ -147,6 +157,9 @@ areas:
         links:
           - { label: "MAINTAINERS.md", url: "https://github.com/openlint/community/blob/main/MAINTAINERS.md" }
           - { label: "discussion #19", url: "https://github.com/orgs/openlint/discussions/19" }
+      - name: GitHub Teams and Access
+        status: in-progress
+        links: [{ label: "discussion #54", url: "https://github.com/orgs/openlint/discussions/54" }]
       - name: Home
         status: in-progress
         links:
