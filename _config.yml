@@ -18,6 +18,9 @@ meeting_types:
   office-hours:
     name: Office Hours
     summary: A weekly open call where anyone can bring questions, proposals and objections about the specification, the toolbox and how the project is run.
+  working-sessions:
+    name: Working Sessions
+    summary: Recorded working calls between contributors on one piece of OpenLint, shared so anyone can follow along and pick up the work.
 
 exclude:
   - README.md
