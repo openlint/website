@@ -1,0 +1,39 @@
+---
+layout: default
+title: How it works
+summary: How a change moves from the OpenLint specification to a release of the toolbox.
+crumbs:
+  - name: how it works
+    url: /how-it-works/
+---
+<h1>How it works</h1>
+<p class="lede">The specification drives everything. A change starts as a requirement with conformance tests in the specification. The toolbox picks up the new tests from a pinned specification commit, and its CI fails until OpenLint passes them. Fixes collect on <code>main</code>, and a release goes out when the maintainers decide to cut one.</p>
+
+<p><a href="/assets/spec-to-release.png"><img src="/assets/spec-to-release.png" alt="Flowchart: a spec pull request with tests passes spec CI and merges to spec main. A daily pin pull request in openlint/openlint brings the new tests into toolbox CI. If OpenLint fails them, it is fixed or the test is listed as a known failure with an issue; otherwise the change merges to main, where nothing is published. The maintainers plan a release and run the Release workflow by hand, which publishes npm packages, git tags and GitHub releases. The conformance board and downstream projects (MCP server, language server, VS Code, rulesets) pick up the release. The @openlint/conformance runner is used by spec CI, toolbox CI and the conformance board." style="max-width:100%;height:auto"></a></p>
+
+<h2>How a change moves</h2>
+<ol>
+  <li><strong>The specification first.</strong> A pull request on <a href="https://github.com/openlint/spec">openlint/spec</a> states the requirement and adds tests. For a bug fix, the tests describe the fixed behaviour.</li>
+  <li><strong>The toolbox catches up.</strong> The next daily pin pull request in <a href="https://github.com/openlint/openlint">openlint/openlint</a> picks up the new tests. Its CI fails until OpenLint passes them. Either OpenLint gets fixed, or the test goes on its list of known failures with an issue.</li>
+  <li><strong>Changes collect on <code>main</code>.</strong> Merging runs the tests and publishes nothing.</li>
+  <li><strong>A planned release.</strong> The maintainers agree what goes into a release, run the Release workflow (dry run first), and announce it.</li>
+  <li><strong>Everyone else follows.</strong> The <a href="https://conformance.openlint.org">conformance board</a> and downstream projects pick up the new release.</li>
+</ol>
+<p>Every CI runs the same conformance runner, <a href="https://www.npmjs.com/package/@openlint/conformance"><code>@openlint/conformance</code></a>, so the specification, the toolbox and the board all apply the tests the same way.</p>
+
+<h2>Where each piece stands</h2>
+<p class="muted">As of 17 December 2026. The plan is in <a href="https://github.com/orgs/openlint/discussions/53">discussion #53</a>.</p>
+<table>
+  <thead><tr><th>Stage</th><th>What it does</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Spec CI</td><td>Builds the specification, checks the schema, runs the tests against Spectral</td><td>Running. Moves onto the published runner next</td></tr>
+    <tr><td>The runner</td><td>Applies the specification's tests to any linter, with a list of known failures</td><td>Done: <code>@openlint/conformance</code> 0.1.0 (<a href="https://github.com/openlint/conformance/pull/3">conformance#3</a>)</td></tr>
+    <tr><td>Pin pull request</td><td>Moves the toolbox to the latest specification, daily, in one pull request</td><td>In review: <a href="https://github.com/openlint/openlint/pull/61">openlint#61</a></td></tr>
+    <tr><td>Toolbox conformance job</td><td>Fails a pull request when OpenLint fails a test that isn't listed, or passes one that is</td><td>In review: <a href="https://github.com/openlint/openlint/pull/61">openlint#61</a>. Passes 253 of 253 tests today</td></tr>
+    <tr><td>Merging to <code>main</code></td><td>Runs the tests; publishes nothing</td><td>In review: <a href="https://github.com/openlint/openlint/pull/63">openlint#63</a></td></tr>
+    <tr><td>Release workflow</td><td>Run by hand: npm packages, git tags, GitHub releases, changelogs</td><td>In review: <a href="https://github.com/openlint/openlint/pull/63">openlint#63</a> and <a href="https://github.com/openlint/openlint/pull/64">openlint#64</a></td></tr>
+    <tr><td>Conformance board</td><td>Runs the latest specification against the latest release of every tracked linter, daily</td><td>Running. Moves onto the runner next</td></tr>
+    <tr><td>Downstream</td><td>The MCP server, language server and rulesets test against each release</td><td>Planned, with each project's lead</td></tr>
+  </tbody>
+</table>
+<p>The details of a release are in <a href="https://github.com/openlint/openlint/blob/main/RELEASING.md">RELEASING.md</a> once <a href="https://github.com/openlint/openlint/pull/63">openlint#63</a> is merged. See also the <a href="/roadmap/">roadmap</a>.</p>
